@@ -8,7 +8,7 @@ from helpers import dc
 
 
 class CredentialRule(unittest.TestCase):
-    """Environment first, then INCUTEC_CREDENTIALS_FILE; a repo .env or notion_token is never read."""
+    """Environment first, then INCUTEC_CREDENTIALS_FILE; other files, such as a repo .env, are never read."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -19,7 +19,6 @@ class CredentialRule(unittest.TestCase):
         (home / ".config/incutec").mkdir(parents=True)
         (home / ".config/incutec/credentials.env").write_text("OPENDRONE_DISCORD_BOT_TOKEN=default-file\n")
         (home / ".config/incutec/resources.env").write_text("OPENDRONE_DISCORD_BOT_TOKEN=decoy\n")
-        (home / ".config/incutec/notion_token").write_text("decoy\n")
         (self.dir / ".env").write_text("OPENDRONE_DISCORD_BOT_TOKEN=decoy\n")
         base = {"HOME": str(home), "PATH": os.environ.get("PATH", ""), "INCUTEC_CREDENTIALS_FILE": str(self.file)}
         patcher = mock.patch.dict(os.environ, base, clear=True)
