@@ -2,6 +2,8 @@
 
 Configuration as code for the OpenDrone Discord server (`server.json`, `discord_config.py`, `texts.py`) and a Cloudflare Worker bot (`bot/`).
 
+Incutec team agents: read `~/Incutec/AGENTS.md` (or `$INCUTEC_WORKSPACE/AGENTS.md`) first.
+
 Validate: `python3 -m unittest discover -s tests` and `cd bot && npm ci && npm test && npx tsc --noEmit`
 
 ## Boundaries
